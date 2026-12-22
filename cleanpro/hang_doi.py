@@ -5,6 +5,7 @@ LinkedQueue lưu dữ liệu bằng các Node nối nhau (head, tail); không d�
 """
 
 
+
 class Node:
     def __init__(self, value, next=None):
         self.value = value
@@ -13,22 +14,19 @@ class Node:
 
 class LinkedQueue:
     def __init__(self):
-        self.head = None    # node đầu hàng (đơn giặt sắp được giặt)
-        self.tail = None    # node cuối hàng (đơn giặt vừa đến)
+        self.head = None
+        self.tail = None
         self._size = 0
 
     def is_empty(self):
-        """Có sẵn."""
         return self.head is None
 
     def peek(self):
-        """Có sẵn. Trả về giá trị ở đầu hàng, không lấy ra."""
         if self.head is None:
             raise IndexError("hàng đợi rỗng")
         return self.head.value
 
     def to_list(self):
-        """Có sẵn. Trả về list các giá trị từ đầu đến cuối hàng (dùng khi chạy thử)."""
         ket_qua = []
         current = self.head
         while current is not None:
@@ -37,36 +35,86 @@ class LinkedQueue:
         return ket_qua
 
     def enqueue(self, value):
-        """Thêm value vào cuối hàng trong O(1)."""
-        new_node=Node(value)
+        new_node = Node(value)
+
         if self.head is None:
-            self.head=new_node
-            self.tail=new_node
+            self.head = new_node
+            self.tail = new_node
         else:
-            self.head.next=new_node
-            self.tail=new_node
-        self._size+=1
+            self.tail.next = new_node
+            self.tail = new_node
+
+        self._size += 1
 
     def dequeue(self):
-        """Lấy và trả về giá trị ở đầu hàng trong O(1). Hàng rỗng báo IndexError("hàng đợi rỗng")
-        (gọi self.peek() hoặc chép dòng raise trong peek() đều được)."""
         if self.head is None:
             raise IndexError("hàng đợi rỗng")
-        value=self.head.data
-        self.head=self.head.next
-        self._size-=1
+
+        value = self.head.value
+        self.head = self.head.next
+        self._size -= 1
+
         if self.head is None:
-            self.head=None
-            self.tail=None
-            return value
-            
+            self.tail = None
+
+        return value
 
     def size(self):
-        """Trả về số phần tử trong hàng, O(1)."""
         return self._size
- 
+
     def roi_hang(self, value):
-        """PHA 2 (Mục 4.6). Đơn giặt có mã đơn giặt value rời hàng: bỏ node đầu tiên có giá trị value.
-        Có thì trả True, không có thì trả False và hàng giữ nguyên."""
-        # PHA_2
-        pass
+        current = self.head
+        previous = None
+
+        while current is not None:
+            if current.value == value:
+
+                # Trường hợp bỏ node đầu hàng
+                if previous is None:
+                    self.head = current.next
+
+                # Trường hợp bỏ node ở giữa hoặc cuối
+                else:
+                    previous.next = current.next
+
+                # Nếu bỏ node cuối hàng
+                if current == self.tail:
+                    self.tail = previous
+
+                self._size -= 1
+
+                # Nếu hàng không còn phần tử
+                if self.head is None:
+                    self.tail = None
+
+                return True
+
+            previous = current
+            current = current.next
+
+        return False
+
+
+# TEST
+q = LinkedQueue()
+
+q.enqueue("CP001")
+q.enqueue("CP002")
+q.enqueue("CP003")
+q.enqueue("CP004")
+
+print("Ban đầu:", q.to_list())
+
+print("Rời hàng CP002:", q.roi_hang("CP002"))
+print("Sau khi rời:", q.to_list())
+
+print("Rời hàng CP001:", q.roi_hang("CP001"))
+print("Sau khi rời:", q.to_list())
+
+print("Rời hàng CP004:", q.roi_hang("CP004"))
+print("Sau khi rời:", q.to_list())
+
+print("Số đơn còn lại:", q.size())
+
+print("Dequeue:", q.dequeue())
+print("Sau dequeue:", q.to_list())

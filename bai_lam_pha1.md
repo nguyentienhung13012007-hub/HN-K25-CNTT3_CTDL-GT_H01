@@ -3,7 +3,7 @@
 - **Mã đề:** 08
 - **Họ tên:** Nguyễn Tiến Hùng 
 - **Lớp:**CNTT3
-- **Link repository:**
+- **Link repository:**https://github.com/nguyentienhung13012007-hub/HN-K25-CNTT3_CTDL-GT_H01
 - **Hệ điều hành (Windows/macOS):**windows
 - **Phiên bản Python (gõ `python --version`):**Python 3.14.5
 
